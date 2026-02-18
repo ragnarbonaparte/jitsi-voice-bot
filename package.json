@@ -14,8 +14,6 @@
     "next": "15.1.0",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "jitsi-meet": "^2.0.12843",
-    "@jitsi/js-utils": "^1.1.10",
     "axios": "^1.6.5",
     "typescript": "^5.3.3"
   },
