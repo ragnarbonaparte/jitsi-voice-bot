@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  app:
+    image: ghcr.io/ragnarbonaparte/jitsi-voice-bot:latest
+    container_name: jitsi-voice-bot
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+      - ELEVENLABS_VOICE_ID=${ELEVENLABS_VOICE_ID:-21m00Tcm4TlvDq8ikWAM}
+      - OPENCLAW_API_URL=${OPENCLAW_API_URL:-http://localhost:8000}
+    restart: always
+    networks:
+      - jitsi-network
+    volumes:
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  jitsi-network:
+    driver: bridge
+
+volumes:
+  logs:
+    driver: local

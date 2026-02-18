@@ -1,0 +1,19 @@
+[Unit]
+Description=Jitsi Voice Bot - Real-time AI Conversations
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/jitsi-voice-bot
+EnvironmentFile=/opt/jitsi-voice-bot/.env
+ExecStart=/usr/bin/docker-compose up
+ExecStop=/usr/bin/docker-compose down
+Restart=always
+RestartSec=10
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
