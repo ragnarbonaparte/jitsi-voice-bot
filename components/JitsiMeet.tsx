@@ -62,7 +62,7 @@ export const JitsiMeet: React.FC<JitsiMeetProps> = ({
     };
 
     const api = new (window as any).JitsiMeetExternalAPI(
-      'jitsi.litsuite.app',
+      'meet.jit.si',
       options
     );
 

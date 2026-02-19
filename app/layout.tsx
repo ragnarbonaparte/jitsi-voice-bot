@@ -15,7 +15,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <script
-          src="https://jitsi.litsuite.app/external_api.js"
+          src="https://meet.jit.si/external_api.js"
           async
           defer
         ></script>
